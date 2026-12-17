@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://babazadehbehrad837-hue.github.io/ketabkhane/sitemap.xml
