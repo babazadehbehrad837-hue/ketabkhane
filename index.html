@@ -1,21 +1,670 @@
-function normalizeOpen(item){
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173f35">
+<meta name="description" content="کتابخانه آنلاین برای جست‌وجو و مطالعه قانونی کتاب‌ها">
+<title>کتابخانه من | کتابخانه آنلاین</title>
+
+<style>
+:root{
+  --green:#173f35;
+  --green2:#245b49;
+  --gold:#c49b50;
+  --bg:#f5f0e5;
+  --card:#fffdf7;
+  --text:#25332d;
+  --muted:#758078;
+  --border:#e5ddcd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
+}
+body.dark{
+  --bg:#151d19;
+  --card:#202c26;
+  --text:#edf2ed;
+  --muted:#a9b5ad;
+  --border:#39483f;
+}
+header{
+  background:linear-gradient(120deg,#102d26,#245b49);
+  color:white;
+  padding:28px 18px 34px;
+  text-align:center;
+  border-bottom:4px solid var(--gold);
+}
+.brand{
+  font-size:29px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+.subtitle{color:#e1e9e2;font-size:13px}
+.topbar{
+  max-width:1100px;
+  margin:0 auto;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+.small-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:9px;
+  padding:9px 13px;
+}
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:10px 18px 45px;
+}
+.search-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  box-shadow:0 5px 22px #0000000a;
+}
+.search-row{
+  display:flex;
+  gap:9px;
+}
+input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+}
+input:focus{border-color:var(--gold)}
+.search-btn{
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:0 22px;
+  font-size:15px;
+}
+.search-btn:hover{background:var(--green2)}
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.filter{
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--card);
+  padding:9px 14px;
+  border-radius:20px;
+}
+.filter.active{
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.status{
+  margin:22px 0 14px;
+  color:var(--muted);
+  font-size:13px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:17px;
+}
+.book{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.book:hover{
+  transform:translateY(-3px);
+  box-shadow:0 7px 22px #00000012;
+}
+.cover{
+  height:225px;
+  background:#e9e3d5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.no-cover{
+  color:#68786c;
+  text-align:center;
+  padding:20px;
+}
+.book-info{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.book-title{
+  font-weight:bold;
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:5px;
+}
+.book-author{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.source{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+.book-actions{
+  display:flex;
+  gap:6px;
+  margin-top:auto;
+  padding-top:12px;
+}
+.book-actions button{
+  flex:1;
+  padding:9px 5px;
+  border-radius:8px;
+  border:0;
+  font-size:11px;
+}
+.open-btn{background:var(--green);color:white}
+.favorite-btn{background:#eee5d3;color:#61491e}
+.empty{
+  text-align:center;
+  padding:45px 15px;
+  color:var(--muted);
+  line-height:2.2;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px 10px;
+  font-size:12px;
+  border-top:1px solid var(--border);
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#000b;
+  padding:15px;
+  overflow:auto;
+}
+.modal.show{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.modal-content{
+  width:min(850px,100%);
+  background:var(--card);
+  color:var(--text);
+  border-radius:15px;
+  padding:20px;
+  max-height:95vh;
+  overflow:auto;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.close{
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font-size:25px;
+}
+.modal-details{
+  display:flex;
+  gap:18px;
+  margin:18px 0;
+}
+.modal-cover{
+  width:115px;
+  height:155px;
+  object-fit:contain;
+  background:#eee8dc;
+  border-radius:7px;
+}
+.modal-description{
+  font-size:13px;
+  line-height:2.1;
+  color:var(--muted);
+}
+.reader{
+  width:100%;
+  height:520px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-top:15px;
+}
+.notice{
+  padding:14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  line-height:2;
+  font-size:13px;
+  margin-top:14px;
+}
+.source-link{
+  display:inline-block;
+  background:var(--green);
+  color:white;
+  text-decoration:none;
+  padding:11px 15px;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:13px;
+}
+@media(max-width:550px){
+  .brand{font-size:23px}
+  .search-row{flex-direction:column}
+  .search-btn{padding:13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cover{height:190px}
+  .modal-details{gap:10px}
+  .modal-cover{width:90px;height:130px}
+  .reader{height:430px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">📚 کتابخانه من</div>
+  <div class="subtitle">دنیایی از کتاب‌ها، برای دوستداران مطالعه</div>
+</header>
+
+<div class="topbar">
+  <strong>کتابخانه آنلاین</strong>
+  <button class="small-btn" id="themeBtn">🌙 حالت شب</button>
+</div>
+
+<main class="container">
+
+  <section class="search-box">
+    <div class="search-row">
+      <input id="searchInput" type="search"
+        placeholder="نام کتاب، نویسنده یا موضوع را بنویسید...">
+      <button class="search-btn" id="searchBtn">جست‌وجوی کتاب</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">همه کتاب‌ها</button>
+      <button class="filter" data-filter="favorites">علاقه‌مندی‌ها ★</button>
+    </div>
+  </section>
+
+  <div class="status" id="status">
+    برای شروع، نام یک کتاب یا نویسنده را جست‌وجو کنید.
+  </div>
+
+  <section class="grid" id="bookGrid"></section>
+
+</main>
+
+<footer>
+  کتابخانه من | دسترسی به منابع رسمی و قانونی کتاب‌ها
+</footer>
+
+<div class="modal" id="bookModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <strong id="modalTitle">مشخصات کتاب</strong>
+      <button class="close" id="closeModal">×</button>
+    </div>
+
+    <div class="modal-details">
+      <img class="modal-cover" id="modalCover" alt="جلد کتاب">
+      <div>
+        <div id="modalAuthors"></div>
+        <div id="modalYear" class="source"></div>
+        <div id="modalSource" class="source"></div>
+      </div>
+    </div>
+
+    <div class="modal-description" id="modalDescription"></div>
+    <div id="readerArea"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let books = [];
+let favorites = JSON.parse(localStorage.getItem('myLibraryFavorites') || '[]');
+let currentFilter = 'all';
+let lastQuery = '';
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function normalizeGoogle(item) {
+  const info = item.volumeInfo || {};
+  const access = item.accessInfo || {};
+
+  const canRead =
+    access.embeddable === true &&
+    ['PARTIAL','ALL_PAGES'].includes(access.viewability);
+
+  return {
+    id:'google-' + item.id,
+    title:info.title || 'عنوان نامشخص',
+    authors:(info.authors || ['نویسنده نامشخص']).join('، '),
+    year:info.publishedDate || '',
+    description:info.description || 'توضیحی برای این کتاب ثبت نشده است.',
+    cover:info.imageLinks
+      ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '')
+          .replace('http://','https://')
+      : '',
+    source:'Google Books',
+    sourceUrl:info.infoLink || info.previewLink || 'https://books.google.com/',
+    previewUrl:canRead
+      ? 'https://books.google.com/books?id=' +
+        encodeURIComponent(item.id) + '&printsec=frontcover&output=embed'
+      : '',
+    canRead:canRead
+  };
+}
+
+function normalizeOpen(item) {
   const key = item.key || '';
 
   return {
-    id: 'o-' + key,
-    title: item.title || 'عنوان نامشخص',
-    authors: (item.author_name || ['نویسنده نامشخص']).join('، '),
-    year: item.first_publish_year || '',
-    description: '',
-    cover: item.cover_i
+    id:'open-' + key,
+    title:item.title || 'عنوان نامشخص',
+    authors:(item.author_name || ['نویسنده نامشخص']).join('، '),
+    year:item.first_publish_year || '',
+    description:'برای مشاهده اطلاعات بیشتر به صفحه رسمی کتاب مراجعه کنید.',
+    cover:item.cover_i
       ? 'https://covers.openlibrary.org/b/id/' + item.cover_i + '-L.jpg'
       : '',
-    provider: 'Open Library',
-    previewUrl: '',
-    readerUrl: key
+    source:'Open Library',
+    sourceUrl:key
       ? 'https://openlibrary.org' + key
       : 'https://openlibrary.org/',
-    embedUrl: '',
-    access: 'صفحه اطلاعات کتاب؛ امکان مطالعه آنلاین تأیید نشده است'
+    previewUrl:'',
+    canRead:false
   };
 }
+
+async function fetchGoogle(query) {
+  const url = 'https://www.googleapis.com/books/v1/volumes?q=' +
+    encodeURIComponent(query) + '&maxResults=25&printType=books';
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error('Google Books: ' + response.status);
+  }
+
+  const data = await response.json();
+  return (data.items || []).map(normalizeGoogle);
+}
+
+async function fetchOpen(query) {
+  const url = 'https://openlibrary.org/search.json?q=' +
+    encodeURIComponent(query) + '&limit=25&fields=key,title,author_name,first_publish_year,cover_i';
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error('Open Library: ' + response.status);
+  }
+
+  const data = await response.json();
+  return (data.docs || []).map(normalizeOpen);
+}
+
+function uniqueBooks(items) {
+  const seen = new Set();
+
+  return items.filter(book => {
+    const key = (book.title + '-' + book.authors).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+async function searchBooks() {
+  const query = $('searchInput').value.trim();
+
+  if (!query) {
+    $('status').textContent = 'لطفاً نام کتاب یا نویسنده را وارد کنید.';
+    return;
+  }
+
+  lastQuery = query;
+  $('status').textContent = 'در حال جست‌وجو در منابع کتاب...';
+  $('bookGrid').innerHTML = '';
+
+  $('searchBtn').disabled = true;
+  $('searchBtn').textContent = 'در حال جست‌وجو...';
+
+  const results = await Promise.allSettled([
+    fetchGoogle(query),
+    fetchOpen(query)
+  ]);
+
+  $('searchBtn').disabled = false;
+  $('searchBtn').textContent = 'جست‌وجوی کتاب';
+
+  const googleOK = results[0].status === 'fulfilled';
+  const openOK = results[1].status === 'fulfilled';
+
+  const googleBooks = googleOK ? results[0].value : [];
+  const openBooks = openOK ? results[1].value : [];
+
+  books = uniqueBooks([...googleBooks, ...openBooks]);
+
+  if (!googleOK && !openOK) {
+    $('status').textContent =
+      'ارتباط با هیچ‌یک از منابع برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.';
+    $('bookGrid').innerHTML = '';
+    return;
+  }
+
+  if (!books.length) {
+    $('status').textContent = 'کتابی با این عبارت پیدا نشد.';
+    $('bookGrid').innerHTML = '';
+    return;
+  }
+
+  $('status').textContent =
+    books.length + ' نتیجه پیدا شد. ' +
+    (googleOK && openOK ? 'هر دو منبع بررسی شدند.' :
+     googleOK ? 'نتایج Google Books نمایش داده شده‌اند.' :
+     'نتایج Open Library نمایش داده شده‌اند.');
+
+  renderBooks();
+}
+
+function renderBooks() {
+  const grid = $('bookGrid');
+  grid.innerHTML = '';
+
+  let shown = books;
+
+  if (currentFilter === 'favorites') {
+    shown = books.filter(book => favorites.includes(book.id));
+  }
+
+  if (!shown.length) {
+    grid.innerHTML =
+      '<div class="empty">هنوز کتابی در این بخش وجود ندارد.</div>';
+    return;
+  }
+
+  shown.forEach(book => {
+    const isFavorite = favorites.includes(book.id);
+    const card = document.createElement('article');
+    card.className = 'book';
+
+    const cover = book.cover
+      ? `<img src="${escapeHTML(book.cover)}" alt="جلد کتاب"
+          loading="lazy" onerror="this.parentElement.innerHTML='<div class=no-cover>📖<br>تصویر موجود نیست</div>'">`
+      : '<div class="no-cover">📖<br>تصویر جلد موجود نیست</div>';
+
+    card.innerHTML = `
+      <div class="cover">${cover}</div>
+      <div class="book-info">
+        <div class="book-title">${escapeHTML(book.title)}</div>
+        <div class="book-author">${escapeHTML(book.authors)}</div>
+        <div class="source">${escapeHTML(book.source)}</div>
+        <div class="book-actions">
+          <button class="open-btn">مشاهده</button>
+          <button class="favorite-btn">${isFavorite ? '★' : '☆'}</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector('.open-btn').addEventListener('click', () => openBook(book));
+    card.querySelector('.favorite-btn').addEventListener('click', () => toggleFavorite(book));
+
+    grid.appendChild(card);
+  });
+}
+
+function toggleFavorite(book) {
+  if (favorites.includes(book.id)) {
+    favorites = favorites.filter(id => id !== book.id);
+  } else {
+    favorites.push(book.id);
+  }
+
+  localStorage.setItem('myLibraryFavorites', JSON.stringify(favorites));
+  renderBooks();
+}
+
+function openBook(book) {
+  $('modalTitle').textContent = book.title;
+  $('modalAuthors').textContent = 'نویسنده: ' + book.authors;
+  $('modalYear').textContent = book.year ? 'سال انتشار: ' + book.year : '';
+  $('modalSource').textContent = 'منبع: ' + book.source;
+  $('modalDescription').textContent = book.description;
+
+  $('modalCover').src = book.cover || '';
+  $('modalCover').style.display = book.cover ? 'block' : 'none';
+
+  const area = $('readerArea');
+  area.innerHTML = '';
+
+  if (book.canRead && book.previewUrl) {
+    const notice = document.createElement('div');
+    notice.className = 'notice';
+    notice.textContent =
+      'این کتاب دارای پیش‌نمایش رسمی است. مقدار نمایش داده‌شده را سرویس ناشر تعیین می‌کند.';
+    area.appendChild(notice);
+
+    const frame = document.createElement('iframe');
+    frame.className = 'reader';
+    frame.title = 'پیش‌نمایش رسمی کتاب';
+    frame.src = book.previewUrl;
+    frame.setAttribute('loading','lazy');
+    frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    area.appendChild(frame);
+  } else {
+    const notice = document.createElement('div');
+    notice.className = 'notice';
+    notice.textContent =
+      'در حال حاضر امکان تأیید مطالعه آنلاین این نسخه وجود ندارد. برای دیدن اطلاعات و گزینه‌های رسمی دسترسی، به منبع اصلی مراجعه کنید.';
+    area.appendChild(notice);
+  }
+
+  const link = document.createElement('a');
+  link.className = 'source-link';
+  link.href = book.sourceUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'باز کردن صفحه رسمی کتاب';
+  area.appendChild(link);
+
+  $('bookModal').classList.add('show');
+}
+
+$('searchBtn').addEventListener('click', searchBooks);
+
+$('searchInput').addEventListener('keydown', event => {
+  if (event.key === 'Enter') searchBooks();
+});
+
+$('closeModal').addEventListener('click', () => {
+  $('bookModal').classList.remove('show');
+});
+
+$('bookModal').addEventListener('click', event => {
+  if (event.target === $('bookModal')) {
+    $('bookModal').classList.remove('show');
+  }
+});
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+    currentFilter = button.dataset.filter;
+    renderBooks();
+  });
+});
+
+$('themeBtn').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  const dark = document.body.classList.contains('dark');
+  $('themeBtn').textContent = dark ? '☀️ حالت روز' : '🌙 حالت شب';
+  localStorage.setItem('myLibraryDark', dark ? '1' : '0');
+});
+
+if (localStorage.getItem('myLibraryDark') === '1') {
+  document.body.classList.add('dark');
+  $('themeBtn').textContent = '☀️ حالت روز';
+}
+</script>
+
+</body>
+</html>
