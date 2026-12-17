@@ -7,571 +7,416 @@
 <meta name="theme-color" content="#173f35">
 <title>کتابخانه من</title>
 <style>
-:root {
-  --bg:#f5f0e5;
-  --card:#fffdf7;
-  --green:#173f35;
-  --gold:#c69b48;
-  --text:#24332c;
-  --muted:#788078;
-  --line:#e5dfd1;
+:root{
+ --bg:#f5f0e5;--card:#fffdf7;--green:#173f35;
+ --gold:#c69b48;--text:#24332c;--muted:#788078;
+ --line:#e5dfd1;
 }
-body.dark {
-  --bg:#151d19;
-  --card:#202c26;
-  --green:#b5d7c4;
-  --gold:#e1bd72;
-  --text:#edf4ee;
-  --muted:#a9b7ac;
-  --line:#37463d;
+body.dark{
+ --bg:#151d19;--card:#202c26;--green:#b5d7c4;
+ --gold:#e1bd72;--text:#edf4ee;--muted:#a9b7ac;
+ --line:#37463d;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:.2s;
-}
-header{
-  background:var(--green);
-  color:white;
-  padding:22px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
+body{margin:0;font-family:Tahoma,Arial;background:var(--bg);
+ color:var(--text);transition:.2s}
+header{background:var(--green);color:white;padding:20px 6%;
+ display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:bold}
-nav{display:flex;gap:12px;flex-wrap:wrap}
-button,a{cursor:pointer}
-nav button,.theme{
-  border:1px solid #ffffff55;
-  background:transparent;
-  color:white;
-  border-radius:9px;
-  padding:10px 14px;
-  font-family:inherit;
-}
-.hero{
-  padding:55px 7%;
-  background:linear-gradient(120deg,#173f35,#315e48);
-  color:white;
-  text-align:center;
-}
-.hero h1{font-size:34px;margin:0 0 15px}
-.hero p{color:#e1e9df;line-height:2}
-.search{
-  max-width:750px;
-  margin:25px auto 0;
-  display:flex;
-  gap:8px;
-}
-.search input{
-  flex:1;
-  min-width:0;
-  padding:16px;
-  border:0;
-  border-radius:10px;
-  font-size:15px;
-  font-family:inherit;
-}
-.search button,.primary{
-  border:0;
-  border-radius:10px;
-  background:var(--gold);
-  color:#202a22;
-  padding:14px 22px;
-  font-weight:bold;
-  font-family:inherit;
-}
-main{max-width:1200px;margin:auto;padding:30px 5%}
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin:25px 0 18px;
-}
-.section-title h2{color:var(--green);font-size:22px}
-.categories{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-.category{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:25px;
-  padding:12px 18px;
-  cursor:pointer;
-}
-.category:hover,.category.active{
-  background:var(--green);
-  color:white;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
-  gap:18px;
-}
-.book{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  transition:.2s;
-}
-.book:hover{transform:translateY(-4px)}
-.book img{
-  width:100%;
-  height:220px;
-  object-fit:contain;
-  background:#eee9dc;
-}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;font-family:inherit}
+nav button{background:transparent;color:white;border:1px solid #ffffff55;
+ border-radius:9px;padding:10px 13px}
+.hero{background:linear-gradient(120deg,#173f35,#315e48);
+ color:white;text-align:center;padding:55px 6%}
+.hero h1{font-size:32px}
+.hero p{line-height:2;color:#e1e9df}
+.search{max-width:750px;margin:25px auto 0;display:flex;gap:9px}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:9px;
+ font:15px Tahoma}
+.search button,.primary{background:var(--gold);color:#202a22;border:0;
+ border-radius:9px;padding:14px 20px;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:25px 5%}
+h2{color:var(--green);font-size:21px}
+.categories{display:flex;flex-wrap:wrap;gap:9px}
+.category{background:var(--card);border:1px solid var(--line);
+ border-radius:25px;padding:11px 16px;color:var(--text)}
+.category:hover{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:18px}
+.book{background:var(--card);border:1px solid var(--line);
+ border-radius:14px;overflow:hidden}
+.book img{width:100%;height:220px;object-fit:contain;background:#eee9dc}
 .book-info{padding:13px}
-.book h3{font-size:15px;line-height:1.8;margin:0 0 7px}
+.book h3{font-size:15px;line-height:1.8;margin:0 0 8px}
 .book p{font-size:12px;color:var(--muted);line-height:1.8}
-.book button{
-  width:100%;
-  border:0;
-  background:var(--green);
-  color:white;
-  border-radius:8px;
-  padding:10px;
-  font-family:inherit;
-}
-.status{
-  font-size:11px;
-  color:var(--muted);
-  margin:8px 0;
-}
-.message{
-  text-align:center;
-  padding:30px;
-  color:var(--muted);
-  line-height:2;
-}
+.book button{width:100%;padding:10px;border:0;border-radius:8px;
+ background:var(--green);color:white;margin-top:6px}
+.message{text-align:center;padding:25px;color:var(--muted);line-height:2}
 .hidden{display:none!important}
-footer{
-  margin-top:50px;
-  background:var(--green);
-  color:white;
-  text-align:center;
-  padding:28px;
-  line-height:2;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#000a;
-  padding:20px;
-  overflow:auto;
-}
+footer{margin-top:45px;background:var(--green);color:white;
+ text-align:center;padding:25px;line-height:2}
+.modal{display:none;position:fixed;inset:0;z-index:10;
+ background:#000a;padding:15px;overflow:auto}
 .modal.open{display:block}
-.modal-content{
-  background:var(--card);
-  max-width:750px;
-  margin:30px auto;
-  padding:25px;
-  border-radius:16px;
-}
-.modal-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.close{
-  background:transparent;
-  border:0;
-  font-size:27px;
-  color:var(--text);
-}
-#reader{
-  width:100%;
-  height:520px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  margin-top:15px;
-  background:white;
-}
-.links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:18px;
-}
-.links a{
-  display:inline-block;
-  background:var(--green);
-  color:white;
-  padding:12px 16px;
-  border-radius:9px;
-  text-decoration:none;
-}
+.modal-content{max-width:760px;margin:25px auto;background:var(--card);
+ padding:22px;border-radius:15px}
+.modal-top{display:flex;justify-content:space-between;gap:10px}
+.close{border:0;background:transparent;color:var(--text);font-size:28px}
+#reader{width:100%;height:520px;border:1px solid var(--line);
+ border-radius:10px;background:white;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.links a{background:var(--green);color:white;padding:12px 15px;
+ border-radius:8px;text-decoration:none;font-size:13px}
+.note{font-size:13px;color:var(--muted);line-height:2}
 @media(max-width:600px){
-  .hero h1{font-size:25px}
-  .search{flex-direction:column}
-  .search button{width:100%}
+ .hero h1{font-size:25px}.search{flex-direction:column}
+ .search button{width:100%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">📚 کتابخانه من</div>
-  <nav>
-    <button onclick="showHome()">خانه</button>
-    <button onclick="showFavorites()">علاقه‌مندی‌ها ♥</button>
-    <button class="theme" onclick="toggleTheme()">🌙 حالت شب</button>
-  </nav>
+ <div class="logo">📚 کتابخانه من</div>
+ <nav>
+  <button onclick="showHome()">خانه</button>
+  <button onclick="showFavorites()">علاقه‌مندی‌ها ♥</button>
+  <button onclick="toggleTheme()">حالت شب 🌙</button>
+ </nav>
 </header>
 
 <section class="hero">
-  <h1>به کتابخانه من خوش آمدید</h1>
-  <p>کتاب مورد علاقه‌ات را پیدا کن و از منابع رسمی مطالعه کن.</p>
-  <div class="search">
-    <input id="query" placeholder="نام کتاب یا نویسنده را بنویس...">
-    <button onclick="searchBooks()">جست‌وجوی کتاب</button>
-  </div>
+ <h1>به کتابخانه من خوش آمدید</h1>
+ <p>کتاب مورد علاقه‌ات را جست‌وجو کن و منابع رسمی مطالعه را پیدا کن.</p>
+ <div class="search">
+  <input id="query" placeholder="نام کتاب یا نویسنده را بنویس">
+  <button onclick="searchBooks()">جست‌وجو</button>
+ </div>
 </section>
 
 <main>
-  <div class="section-title">
-    <h2>دسته‌بندی کتاب‌ها</h2>
-  </div>
+ <h2>دسته‌بندی کتاب‌ها</h2>
+ <div class="categories">
+  <button class="category" onclick="searchCategory('داستان')">داستان</button>
+  <button class="category" onclick="searchCategory('علمی')">علمی</button>
+  <button class="category" onclick="searchCategory('تاریخ')">تاریخ</button>
+  <button class="category" onclick="searchCategory('روانشناسی')">روانشناسی</button>
+  <button class="category" onclick="searchCategory('شعر')">شعر</button>
+  <button class="category" onclick="searchCategory('آموزشی')">آموزشی</button>
+  <button class="category" onclick="searchCategory('رمان')">رمان</button>
+  <button class="category" onclick="searchCategory('فلسفه')">فلسفه</button>
+ </div>
 
-  <div class="categories">
-    <button class="category" onclick="searchCategory('داستان')">داستان</button>
-    <button class="category" onclick="searchCategory('علمی')">علمی</button>
-    <button class="category" onclick="searchCategory('تاریخ')">تاریخ</button>
-    <button class="category" onclick="searchCategory('روانشناسی')">روانشناسی</button>
-    <button class="category" onclick="searchCategory('شعر')">شعر</button>
-    <button class="category" onclick="searchCategory('آموزشی')">آموزشی</button>
-    <button class="category" onclick="searchCategory('رمان')">رمان</button>
-    <button class="category" onclick="searchCategory('فلسفه')">فلسفه</button>
-  </div>
-
-  <div class="section-title">
-    <h2 id="resultsTitle">کتاب‌های پیشنهادی</h2>
-  </div>
-
-  <div id="message" class="message">
-    برای شروع، نام کتاب یا نویسنده را جست‌وجو کن.
-  </div>
-
-  <div id="books" class="grid"></div>
+ <h2 id="resultsTitle">نتایج کتاب‌ها</h2>
+ <div id="message" class="message">
+  برای شروع نام کتاب را جست‌وجو کن.
+ </div>
+ <div id="books" class="grid"></div>
 </main>
 
 <footer>
-  <strong>کتابخانه من</strong>
-  <div>دسترسی به کتاب‌ها از طریق منابع رسمی و مجاز</div>
+ <strong>کتابخانه من</strong>
+ <div>مطالعه کتاب‌ها از طریق منابع رسمی و مجاز</div>
 </footer>
 
 <div class="modal" id="modal">
-  <div class="modal-content">
-    <div class="modal-top">
-      <h2 id="modalTitle"></h2>
-      <button class="close" onclick="closeModal()">×</button>
-    </div>
-    <p id="modalAuthors"></p>
-    <p id="modalDescription"></p>
-    <div id="readerArea"></div>
-    <div class="links" id="modalLinks"></div>
+ <div class="modal-content">
+  <div class="modal-top">
+   <h2 id="modalTitle"></h2>
+   <button class="close" onclick="closeModal()">×</button>
   </div>
+  <p id="modalAuthors"></p>
+  <p id="modalDescription" class="note"></p>
+  <div id="readerArea"></div>
+  <p id="modalNote" class="note"></p>
+  <div id="modalLinks" class="links"></div>
+ </div>
 </div>
 
 <script>
-const $ = s => document.querySelector(s);
-let currentBooks = [];
-let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+const $=s=>document.querySelector(s);
+let allBooks=[];
+let favorites=JSON.parse(localStorage.getItem('favorites')||'[]');
+let searchNumber=0;
+
+if(localStorage.getItem('dark')==='true'){
+ document.body.classList.add('dark');
+}
 
 function toggleTheme(){
-  document.body.classList.toggle('dark');
-  localStorage.setItem('dark',document.body.classList.contains('dark'));
-}
-if(localStorage.getItem('dark')==='true'){
-  document.body.classList.add('dark');
+ document.body.classList.toggle('dark');
+ localStorage.setItem('dark',document.body.classList.contains('dark'));
 }
 
 function showMessage(text){
-  $('#message').textContent=text;
-  $('#message').classList.remove('hidden');
+ $('#message').textContent=text;
+ $('#message').classList.remove('hidden');
 }
-
 function hideMessage(){
-  $('#message').classList.add('hidden');
+ $('#message').classList.add('hidden');
 }
-
-function cleanText(value){
-  return value || 'اطلاعاتی ثبت نشده است';
+function clean(value){
+ return value||'اطلاعات ثبت نشده';
 }
 
 function normalizeGoogle(item){
-  const info=item.volumeInfo || {};
-  const access=item.accessInfo || {};
-  const view=access.viewability || 'NO_PAGES';
-  const preview=info.previewLink || '';
-  const webReader=info.webReaderLink || '';
-  const embedUrl=preview
-    ? 'https://books.google.com/books?id='+
-      encodeURIComponent(item.id)+'&printsec=frontcover&output=embed'
-    : '';
+ const info=item.volumeInfo||{};
+ const access=item.accessInfo||{};
+ const view=access.viewability||'NO_PAGES';
+ const embeddable=access.embeddable===true;
+ const canPreview=embeddable&&(view==='PARTIAL'||view==='ALL_PAGES');
 
-  return {
-    id:'g-'+item.id,
-    title:cleanText(info.title),
-    authors:(info.authors || ['نویسنده نامشخص']).join('، '),
-    year:info.publishedDate || '',
-    description:info.description || '',
-    cover:info.imageLinks?.thumbnail?.replace('http:','https:') || '',
-    preview,
-    webReader,
-    embedUrl,
-    access:view,
-    source:'Google Books'
-  };
+ return {
+  id:'g-'+item.id,
+  title:clean(info.title),
+  authors:(info.authors||['نویسنده نامشخص']).join('، '),
+  year:info.publishedDate||'',
+  description:info.description||'',
+  cover:(info.imageLinks?.thumbnail||'').replace('http:','https:'),
+  provider:'Google Books',
+  previewUrl:info.previewLink||'',
+  readerUrl:access.webReaderLink||info.infoLink||'',
+  embedUrl:canPreview
+   ? 'https://books.google.com/books?id='+encodeURIComponent(item.id)+'&printsec=frontcover&output=embed'
+   : '',
+  access: view==='ALL_PAGES'?'متن کامل طبق اطلاعات سرویس':
+   view==='PARTIAL'?'پیش‌نمایش محدود':'فقط اطلاعات کتاب'
+ };
 }
 
 function normalizeOpen(item){
-  const key=(item.key || '').replace('/works/','');
-  const cover=item.cover_i
-    ? 'https://covers.openlibrary.org/b/id/'+item.cover_i+'-M.jpg'
-    : '';
-  const url='https://openlibrary.org'+(item.key || '');
-  return {
-    id:'o-'+key,
-    title:cleanText(item.title),
-    authors:(item.author_name || ['نویسنده نامشخص']).join('، '),
-    year:item.first_publish_year || '',
-    description:'',
-    cover,
-    preview:'',
-    webReader:url,
-    embedUrl:'',
-    access:'CATALOG',
-    source:'Open Library'
-  };
+ const key=item.key||'';
+ const edition=item.edition_key?.[0]||'';
+ return {
+  id:'o-'+key,
+  title:clean(item.title),
+  authors:(item.author_name||['نویسنده نامشخص']).join('، '),
+  year:item.first_publish_year||'',
+  description:'',
+  cover:item.cover_i
+   ? 'https://covers.openlibrary.org/b/id/'+item.cover_i+'-M.jpg':'',
+  provider:'Open Library',
+  previewUrl:'',
+  readerUrl:edition
+   ? 'https://openlibrary.org/books/'+edition
+   : 'https://openlibrary.org'+key,
+  embedUrl:'',
+  access:'صفحه معرفی کتاب؛ وضعیت مطالعه باید در منبع بررسی شود'
+ };
+}
+
+async function fetchJSON(url){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(url,{signal:controller.signal});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  return await response.json();
+ }finally{
+  clearTimeout(timer);
+ }
 }
 
 async function getGoogle(q){
-  const url='https://www.googleapis.com/books/v1/volumes?q='+
-    encodeURIComponent(q)+'&maxResults=20&printType=books';
-  const response=await fetch(url);
-  if(!response.ok) throw new Error('Google Books: '+response.status);
-  const data=await response.json();
-  return (data.items || []).map(normalizeGoogle);
+ const url='https://www.googleapis.com/books/v1/volumes?q='+
+  encodeURIComponent(q)+'&maxResults=20&printType=books';
+ const data=await fetchJSON(url);
+ return (data.items||[]).map(normalizeGoogle);
 }
 
 async function getOpen(q){
-  const url='https://openlibrary.org/search.json?q='+
-    encodeURIComponent(q)+'&limit=20';
-  const response=await fetch(url);
-  if(!response.ok) throw new Error('Open Library: '+response.status);
-  const data=await response.json();
-  return (data.docs || []).map(normalizeOpen);
+ const url='https://openlibrary.org/search.json?q='+
+  encodeURIComponent(q)+'&limit=20';
+ const data=await fetchJSON(url);
+ return (data.docs||[]).map(normalizeOpen);
 }
 
 async function searchBooks(){
-  const q=$('#query').value.trim();
-  if(!q){
-    showMessage('لطفاً نام کتاب یا نویسنده را وارد کن.');
-    return;
-  }
-  await runSearch(q);
+ const q=$('#query').value.trim();
+ if(!q){
+  showMessage('ابتدا نام کتاب یا نویسنده را وارد کن.');
+  return;
+ }
+ await runSearch(q);
 }
 
-async function searchCategory(category){
-  $('#query').value=category;
-  await runSearch(category);
+async function searchCategory(q){
+ $('#query').value=q;
+ await runSearch(q);
 }
 
 async function runSearch(q){
-  $('#books').replaceChildren();
-  $('#resultsTitle').textContent='نتایج جست‌وجو';
-  showMessage('در حال جست‌وجوی کتاب‌ها...');
-  const results=[];
-  const errors=[];
+ const thisSearch=++searchNumber;
+ $('#books').replaceChildren();
+ $('#resultsTitle').textContent='نتایج جست‌وجو';
+ showMessage('در حال جست‌وجو در منابع کتاب...');
+ const outcomes=await Promise.allSettled([getGoogle(q),getOpen(q)]);
+ if(thisSearch!==searchNumber)return;
 
-  const sources=await Promise.allSettled([
-    getGoogle(q),
-    getOpen(q)
+ let results=[];
+ let errors=[];
+ outcomes.forEach((r,i)=>{
+  if(r.status==='fulfilled')results.push(...r.value);
+  else errors.push(i===0?'Google Books':'Open Library');
+ });
+
+ // اگر نتیجه‌ای پیدا نشد، جست‌وجوی دقیق‌تر عنوان را هم امتحان کن.
+ if(!results.length){
+  const retry=await Promise.allSettled([
+   getGoogle('intitle:'+q),
+   getOpen('title:'+q)
   ]);
-
-  sources.forEach((result,index)=>{
-    if(result.status==='fulfilled'){
-      results.push(...result.value);
-    }else{
-      errors.push(index===0?'Google Books':'Open Library');
-    }
+  if(thisSearch!==searchNumber)return;
+  retry.forEach((r,i)=>{
+   if(r.status==='fulfilled')results.push(...r.value);
+   else if(!errors.includes(i===0?'Google Books':'Open Library'))
+    errors.push(i===0?'Google Books':'Open Library');
   });
+ }
 
-  const unique=new Map();
-  results.forEach(book=>{
-    const key=(book.title+'-'+book.authors).toLowerCase();
-    if(!unique.has(key)) unique.set(key,book);
-  });
+ const unique=new Map();
+ results.forEach(book=>{
+  const key=(book.title+'|'+book.authors).toLocaleLowerCase();
+  if(!unique.has(key))unique.set(key,book);
+ });
+ allBooks=[...unique.values()];
+ renderBooks(allBooks);
 
-  currentBooks=[...unique.values()];
-  renderBooks(currentBooks);
-
-  if(!currentBooks.length){
-    showMessage(
-      errors.length===2
-      ? 'ارتباط با هر دو منبع برقرار نشد. اتصال اینترنت یا محدودیت دسترسی را بررسی کن.'
-      : 'کتابی پیدا نشد. عبارت دیگری را امتحان کن.'
-    );
-  }else if(errors.length){
-    showMessage('بعضی منابع پاسخ ندادند؛ نتایج منبع در دسترس نمایش داده شده‌اند.');
-  }else{
-    hideMessage();
-  }
+ if(!allBooks.length){
+  showMessage(errors.length===2
+   ? 'ارتباط با منابع کتاب برقرار نشد. ممکن است اتصال یا دسترسی به سرویس‌ها محدود باشد.'
+   : 'در این دو منبع نتیجه‌ای برای این عبارت پیدا نشد. نام کتاب را کوتاه‌تر یا با املای دیگری جست‌وجو کن.');
+ }else if(errors.length){
+  showMessage('برخی منابع پاسخ ندادند؛ نتایج منبع در دسترس نمایش داده شده است.');
+ }else{
+  hideMessage();
+ }
 }
 
 function renderBooks(list){
-  const container=$('#books');
-  container.replaceChildren();
+ const box=$('#books');
+ box.replaceChildren();
+ if(!list.length)return;
+ hideMessage();
 
-  if(!list.length) return;
+ list.forEach(book=>{
+  const card=document.createElement('article');
+  card.className='book';
+  const img=document.createElement('img');
+  img.alt=book.title;
+  if(book.cover)img.src=book.cover;
+  else img.alt='جلد موجود نیست';
+  img.onerror=()=>{img.style.display='none'};
 
-  hideMessage();
+  const info=document.createElement('div');
+  info.className='book-info';
+  const title=document.createElement('h3');
+  title.textContent=book.title;
+  const author=document.createElement('p');
+  author.textContent=book.authors;
+  const provider=document.createElement('p');
+  provider.textContent=book.provider;
+  const detail=document.createElement('button');
+  detail.textContent='مشاهده اطلاعات و مطالعه';
+  detail.onclick=()=>openBookModal(book);
 
-  list.forEach(book=>{
-    const card=document.createElement('article');
-    card.className='book';
+  const fav=document.createElement('button');
+  fav.style.background='#a87935';
+  fav.textContent=favorites.includes(book.id)
+   ? '♥ حذف از علاقه‌مندی':'♡ افزودن به علاقه‌مندی';
+  fav.onclick=()=>{
+   toggleFavorite(book);
+   fav.textContent=favorites.includes(book.id)
+    ? '♥ حذف از علاقه‌مندی':'♡ افزودن به علاقه‌مندی';
+  };
 
-    const img=document.createElement('img');
-    img.alt=book.title;
-    img.src=book.cover || '';
-    img.onerror=()=>{img.style.display='none'};
-
-    const info=document.createElement('div');
-    info.className='book-info';
-
-    const title=document.createElement('h3');
-    title.textContent=book.title;
-
-    const author=document.createElement('p');
-    author.textContent=book.authors;
-
-    const status=document.createElement('div');
-    status.className='status';
-    status.textContent=book.source;
-
-    const detail=document.createElement('button');
-    detail.textContent='مشاهده و مطالعه';
-    detail.onclick=()=>openBookModal(book);
-
-    const fav=document.createElement('button');
-    fav.style.marginTop='7px';
-    fav.style.background='#a87935';
-    fav.textContent=favorites.includes(book.id)
-      ? '♥ حذف از علاقه‌مندی'
-      : '♡ افزودن به علاقه‌مندی';
-    fav.onclick=()=>{
-      toggleFavorite(book);
-      fav.textContent=favorites.includes(book.id)
-        ? '♥ حذف از علاقه‌مندی'
-        : '♡ افزودن به علاقه‌مندی';
-    };
-
-    info.append(title,author,status,detail,fav);
-    card.append(img,info);
-    container.append(card);
-  });
+  info.append(title,author,provider,detail,fav);
+  card.append(img,info);
+  box.append(card);
+ });
 }
 
 function toggleFavorite(book){
-  if(favorites.includes(book.id)){
-    favorites=favorites.filter(id=>id!==book.id);
-  }else{
-    favorites.push(book.id);
-  }
-  localStorage.setItem('favorites',JSON.stringify(favorites));
+ if(favorites.includes(book.id)){
+  favorites=favorites.filter(id=>id!==book.id);
+ }else favorites.push(book.id);
+ localStorage.setItem('favorites',JSON.stringify(favorites));
 }
 
 function showFavorites(){
-  const list=currentBooks.filter(book=>favorites.includes(book.id));
-  $('#resultsTitle').textContent='علاقه‌مندی‌های من';
-  if(!list.length){
-    $('#books').replaceChildren();
-    showMessage('هنوز کتابی به علاقه‌مندی‌ها اضافه نکرده‌ای.');
-    return;
-  }
-  renderBooks(list);
+ const list=allBooks.filter(b=>favorites.includes(b.id));
+ $('#resultsTitle').textContent='علاقه‌مندی‌های من';
+ if(!list.length){
+  $('#books').replaceChildren();
+  showMessage('کتابی در علاقه‌مندی‌هایت وجود ندارد.');
+ }else renderBooks(list);
 }
 
 function showHome(){
-  $('#books').replaceChildren();
-  $('#resultsTitle').textContent='کتاب‌های پیشنهادی';
-  showMessage('برای شروع، نام کتاب یا نویسنده را جست‌وجو کن.');
+ $('#books').replaceChildren();
+ $('#resultsTitle').textContent='نتایج کتاب‌ها';
+ showMessage('برای شروع نام کتاب را جست‌وجو کن.');
+}
+
+function addLink(container,label,url){
+ if(!url)return;
+ const a=document.createElement('a');
+ a.href=url;
+ a.target='_blank';
+ a.rel='noopener noreferrer';
+ a.textContent=label;
+ container.append(a);
 }
 
 function openBookModal(book){
-  $('#modalTitle').textContent=book.title;
-  $('#modalAuthors').textContent=
-    [book.authors,book.year].filter(Boolean).join(' · ');
-  $('#modalDescription').textContent=
-    book.description || 'برای این کتاب توضیحی ثبت نشده است.';
+ $('#modalTitle').textContent=book.title;
+ $('#modalAuthors').textContent=
+  [book.authors,book.year].filter(Boolean).join(' · ');
+ $('#modalDescription').textContent=
+  book.description||'توضیحی برای این کتاب ثبت نشده است.';
+ $('#modalNote').textContent='وضعیت دسترسی: '+book.access;
 
-  const readerArea=$('#readerArea');
-  readerArea.replaceChildren();
+ const readerArea=$('#readerArea');
+ readerArea.replaceChildren();
+ const links=$('#modalLinks');
+ links.replaceChildren();
 
-  const links=$('#modalLinks');
-  links.replaceChildren();
+ if(book.embedUrl){
+  const h=document.createElement('h3');
+  h.textContent='پیش‌نمایش رسمی کتاب';
+  const frame=document.createElement('iframe');
+  frame.id='reader';
+  frame.title='پیش‌نمایش Google Books';
+  frame.loading='lazy';
+  frame.src=book.embedUrl;
+  readerArea.append(h,frame);
+ }else{
+  const p=document.createElement('p');
+  p.className='note';
+  p.textContent='نمایش داخلی برای این کتاب از سوی منبع تأیید نشده است. از لینک رسمی زیر استفاده کن.';
+  readerArea.append(p);
+ }
 
-  if(book.embedUrl){
-    const heading=document.createElement('h3');
-    heading.textContent='📖 پیش‌نمایش کتاب';
+ if(book.provider==='Google Books'){
+  addLink(links,'باز کردن صفحه رسمی Google Books',book.readerUrl);
+  addLink(links,'مشاهده پیش‌نمایش Google Books',book.previewUrl);
+ }else{
+  addLink(links,'باز کردن صفحه کتاب در Open Library',book.readerUrl);
+ }
 
-    const iframe=document.createElement('iframe');
-    iframe.id='reader';
-    iframe.title='پیش‌نمایش رسمی کتاب';
-    iframe.loading='lazy';
-    iframe.src=book.embedUrl;
-
-    readerArea.append(heading,iframe);
-  }else{
-    readerArea.textContent=
-      'نمایش داخلی برای این کتاب از سوی منبع ارائه نشده است.';
-  }
-
-  const urls=[
-    {name:'باز کردن در Google Books',url:book.webReader},
-    {name:'صفحه کتاب در Open Library',url:book.source==='Open Library'?book.webReader:''},
-    {name:'مشاهده پیش‌نمایش',url:book.preview}
-  ];
-
-  const seen=new Set();
-  urls.forEach(item=>{
-    if(!item.url || seen.has(item.url)) return;
-    seen.add(item.url);
-
-    const a=document.createElement('a');
-    a.href=item.url;
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-    a.textContent=item.name;
-    links.append(a);
-  });
-
-  $('#modal').classList.add('open');
+ $('#modal').classList.add('open');
 }
 
 function closeModal(){
-  $('#modal').classList.remove('open');
-  $('#readerArea').replaceChildren();
+ $('#modal').classList.remove('open');
+ $('#readerArea').replaceChildren();
 }
 
-$('#query').addEventListener('keydown',event=>{
-  if(event.key==='Enter') searchBooks();
+$('#query').addEventListener('keydown',e=>{
+ if(e.key==='Enter')searchBooks();
 });
-
-$('#modal').addEventListener('click',event=>{
-  if(event.target.id==='modal') closeModal();
+$('#modal').addEventListener('click',e=>{
+ if(e.target.id==='modal')closeModal();
 });
 </script>
 </body>
